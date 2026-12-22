@@ -1,59 +1,67 @@
 const {
+    retrieveCheckoutSession,
     updateCheckoutSession,
     verifyWebhookEvent
 } = require("../lib/stripe");
 
-function getRawBody(req) {
-    if (Buffer.isBuffer(req.rawBody)) {
-        return req.rawBody;
-    }
-    if (typeof req.rawBody === "string") {
-        return req.rawBody;
-    }
-    if (Buffer.isBuffer(req.body)) {
-        return req.body;
-    }
-    if (typeof req.body === "string") {
-        return req.body;
-    }
-    throw new Error("The raw webhook body is unavailable.");
-}
-
-async function grantAccess(session) {
+async function grantAccess(session, eventId) {
     if (session.payment_status !== "paid") {
         return;
     }
 
-    await updateCheckoutSession(session.id, {
-        metadata: {
-            ...(session.metadata || {}),
-            access_granted: "true",
-            access_granted_at: new Date().toISOString()
-        }
-    });
-}
-
-module.exports = async function stripeWebhook(req, res) {
-    if (req.method !== "POST") {
-        res.setHeader("Allow", "POST");
-        return res.status(405).json({ error: "Method not allowed." });
+    const currentSession = await retrieveCheckoutSession(session.id);
+    if (
+        currentSession.metadata?.access_granted === "true" &&
+        currentSession.metadata?.access_granted_event_id === eventId
+    ) {
+        return;
     }
 
-    try {
-        const signature = req.headers["stripe-signature"];
-        const rawBody = getRawBody(req);
-        const event = verifyWebhookEvent(rawBody, signature);
+    const grantedAt =
+        currentSession.metadata?.access_granted_at ||
+        new Date().toISOString();
 
-        if (
-            event.type === "checkout.session.completed" ||
-            event.type === "checkout.session.async_payment_succeeded"
-        ) {
-            await grantAccess(event.data.object);
+    await updateCheckoutSession(session.id, {
+        metadata: {
+            ...(currentSession.metadata || {}),
+            access_granted: "true",
+            access_granted_at: grantedAt,
+            access_granted_event_id: eventId
+        }
+    }, `webhook_${eventId}`);
+}
+
+module.exports = {
+    async fetch(request) {
+        if (request.method !== "POST") {
+            return Response.json(
+                { error: "Method not allowed." },
+                {
+                    status: 405,
+                    headers: { Allow: "POST" }
+                }
+            );
         }
 
-        return res.status(200).json({ received: true });
-    } catch (error) {
-        console.error("Stripe webhook verification failed.", error);
-        return res.status(400).json({ error: "Webhook verification failed." });
+        try {
+            const signature = request.headers.get("stripe-signature");
+            const rawBody = Buffer.from(await request.text(), "utf8");
+            const event = verifyWebhookEvent(rawBody, signature);
+
+            if (
+                event.type === "checkout.session.completed" ||
+                event.type === "checkout.session.async_payment_succeeded"
+            ) {
+                await grantAccess(event.data.object, event.id);
+            }
+
+            return Response.json({ received: true }, { status: 200 });
+        } catch (error) {
+            console.error("Stripe webhook verification failed.", error);
+            return Response.json(
+                { error: "Webhook verification failed." },
+                { status: 400 }
+            );
+        }
     }
 };

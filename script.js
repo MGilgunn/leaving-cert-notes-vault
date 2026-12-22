@@ -387,6 +387,29 @@ async function checkout() {
         return;
     }
 
+    const supportedIds = new Set([
+        "geo-physical",
+        "geo-human",
+        "geo-regional",
+        "geo-geoecology"
+    ]);
+    const supportedItems = cart.filter((item) => supportedIds.has(item.id));
+    const unsupportedItems = cart.filter((item) => !supportedIds.has(item.id));
+
+    if (!supportedItems.length) {
+        alert("Only the four individual Geography packages are configured for checkout.");
+        return;
+    }
+
+    if (
+        unsupportedItems.length &&
+        !window.confirm(
+            "Your basket contains products that are not configured for Stripe checkout. Continue with the supported Geography items only?"
+        )
+    ) {
+        return;
+    }
+
     const checkoutButton = document.querySelector(".checkout-button");
     checkoutButton.disabled = true;
     checkoutButton.textContent = "Starting checkout…";
@@ -397,7 +420,7 @@ async function checkout() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ items: cart })
+            body: JSON.stringify({ items: supportedItems })
         });
         const result = await response.json();
         if (!response.ok) {
