@@ -662,6 +662,63 @@ button {
     align-items: center;
 }
 
+.payment-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(127, 152, 133, .2), transparent 28%),
+        var(--cream);
+}
+
+.payment-container {
+    width: min(820px, calc(100% - 40px));
+    margin: 70px auto;
+    padding: clamp(34px, 6vw, 72px);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.payment-container h1 {
+    margin: 0;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 500;
+    line-height: 1;
+}
+
+.payment-container > p:not(.eyebrow) {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.access-files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0;
+}
+
+.access-file-button {
+    padding: 13px 18px;
+    border: 0;
+    color: var(--white);
+    background: var(--navy);
+    font-weight: 800;
+}
+
+.essay-viewer {
+    margin: 28px 0;
+    border: 1px solid rgba(11, 31, 51, .16);
+}
+
+.essay-viewer iframe {
+    display: block;
+    width: 100%;
+    min-height: 650px;
+    border: 0;
+    background: var(--white);
+}
+
 .detail-cover {
     position: relative;
     aspect-ratio: .72;

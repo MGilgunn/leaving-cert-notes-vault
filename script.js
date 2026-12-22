@@ -46,9 +46,9 @@ const products = [
         subject: "Geography",
         type: "bundle",
         title: "Physical + Human Geography",
-        price: 40,
-        individualValue: 50,
-        saving: 10,
+        price: null,
+        status: "PRICING PENDING",
+        pricingPending: true,
         image: "images/geography-preview.svg",
         description: "A two-pack combination for Physical and Human Geography.",
         topics: ["Complete Physical Geography notes", "Complete Human Geography notes"]
@@ -58,9 +58,9 @@ const products = [
         subject: "Geography",
         type: "bundle",
         title: "Physical + Regional Geography",
-        price: 40,
-        individualValue: 50,
-        saving: 10,
+        price: null,
+        status: "PRICING PENDING",
+        pricingPending: true,
         image: "images/geography-preview.svg",
         description: "A two-pack combination for Physical and Regional Geography.",
         topics: ["Complete Physical Geography notes", "Complete Regional Geography notes"]
@@ -70,9 +70,9 @@ const products = [
         subject: "Geography",
         type: "bundle",
         title: "Human + Regional Geography",
-        price: 40,
-        individualValue: 50,
-        saving: 10,
+        price: null,
+        status: "PRICING PENDING",
+        pricingPending: true,
         image: "images/geography-preview.svg",
         description: "A two-pack combination for Human and Regional Geography.",
         topics: ["Complete Human Geography notes", "Complete Regional Geography notes"]
@@ -82,7 +82,9 @@ const products = [
         subject: "Geography",
         type: "bundle",
         title: "Geography Essay and Ecology Pack",
-        price: 35,
+        price: null,
+        status: "PRICING PENDING",
+        pricingPending: true,
         image: "images/geography-preview.svg",
         description: "Distinct essay preparation resources alongside complete Geoecology notes.",
         topics: ["Complete Geoecology notes", "Geoecology essay plans", "Regional Geography essay preparation", "Relevant case studies and examples"]
@@ -92,9 +94,9 @@ const products = [
         subject: "Geography",
         type: "bundle",
         title: "Complete Geography Collection",
-        price: 75,
-        individualValue: 90,
-        saving: 15,
+        price: null,
+        status: "PRICING PENDING",
+        pricingPending: true,
         featured: true,
         image: "images/geography-preview.svg",
         description: "The complete proposed Geography collection in one package.",
@@ -139,7 +141,9 @@ try {
     cart = Array.isArray(savedCart)
         ? savedCart.filter((item) =>
             item &&
-            products.some((product) => product.id === item.id) &&
+            products.some((product) =>
+                product.id === item.id && Number.isFinite(product.price)
+            ) &&
             Number.isInteger(item.quantity) &&
             item.quantity > 0
         )
@@ -226,6 +230,14 @@ function createGeographyCard(product) {
         ? `<a class="preview-link" href="${product.detailUrl}">View Physical Geography essay information →</a>`
         : "";
     const status = product.status || "IN DEVELOPMENT";
+    const priceLabel = Number.isFinite(product.price)
+        ? formatCurrency(product.price)
+        : "Pricing pending";
+    const addButton = Number.isFinite(product.price)
+        ? `<button class="add-button" type="button" data-geography-add="${product.id}">
+               Add to basket
+           </button>`
+        : `<button class="add-button" type="button" disabled>Pricing pending</button>`;
 
     return `
         <article class="product-card geography-card ${product.featured ? "featured-card" : ""}">
@@ -242,10 +254,8 @@ function createGeographyCard(product) {
                 ${previewLink}
                 ${savings}
                 <div class="product-meta">
-                    <span class="price">${formatCurrency(product.price)}</span>
-                    <button class="add-button" type="button" data-geography-add="${product.id}">
-                        Add to basket
-                    </button>
+                    <span class="price">${priceLabel}</span>
+                    ${addButton}
                 </div>
             </div>
         </article>
@@ -371,13 +381,35 @@ function toggleMenu() {
     document.getElementById("navLinks").classList.toggle("open");
 }
 
-function checkout() {
+async function checkout() {
     if (!cart.length) {
         alert("Your basket is empty.");
         return;
     }
 
-    alert("Checkout is ready to connect to your preferred payment provider.");
+    const checkoutButton = document.querySelector(".checkout-button");
+    checkoutButton.disabled = true;
+    checkoutButton.textContent = "Starting checkout…";
+
+    try {
+        const response = await fetch("/api/create-checkout-session", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ items: cart })
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.error || "Checkout could not be started.");
+        }
+        window.location.assign(result.url);
+    } catch (error) {
+        alert(error.message);
+    } finally {
+        checkoutButton.disabled = false;
+        checkoutButton.textContent = "Continue to checkout →";
+    }
 }
 
 document.addEventListener("keydown", (event) => {

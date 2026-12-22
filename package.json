@@ -1,0 +1,6 @@
+{
+  "name": "lc-notes-vault",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LC Notes Vault static website with secure Stripe serverless endpoints"
+}
