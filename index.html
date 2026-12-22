@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LC Notes Vault | Leaving Cert Revision Notes</title>
+
+    <meta name="description" content="Premium Leaving Cert revision notes, professionally designed and delivered to your door.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#" class="logo">LC NOTES <span>VAULT.</span></a>
+
+        <nav id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#geography-packages">Geography Packages</a>
+            <a href="#shop">Shop</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <button class="cart-button" onclick="toggleCart()">
+            Basket <span id="cartCount">0</span>
+        </button>
+
+        <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    </header>
+
+
+    <!-- HERO -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p class="eyebrow">LEAVING CERT REVISION, REIMAGINED</p>
+
+                <h1>
+                    Your grades.<br>
+                    Your grind.<br>
+                    <span>Your vault.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Premium Leaving Cert revision notes,
+                    professionally designed and delivered
+                    straight to your door.
+                </p>
+
+                <a href="#geography-packages" class="primary-button">
+                    Explore the notes →
+                </a>
+
+                <div class="hero-details">
+                    <span>✓ Exam-focused</span>
+                    <span>✓ Clear summaries</span>
+                    <span>✓ Printed and delivered</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="paper paper-back"></div>
+                <div class="paper paper-middle"></div>
+
+                <div class="paper paper-front">
+                    <div class="paper-brand">LC NOTES VAULT</div>
+                    <div class="paper-subject">GEOGRAPHY</div>
+                    <h2>Physical<br>Geography</h2>
+                    <div class="paper-line"></div>
+                    <div class="blur-content">
+                        <div class="fake-heading"></div>
+                        <div class="fake-line"></div>
+                        <div class="fake-line short"></div>
+                        <div class="fake-heading"></div>
+                        <div class="fake-line"></div>
+                        <div class="fake-line"></div>
+                        <div class="fake-line short"></div>
+                    </div>
+                    <div class="paper-footer">LEARN. REVISE. SUCCEED.</div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- BENEFITS -->
+        <section class="benefits">
+            <div>◎ <strong>Exam-focused material</strong></div>
+            <div>▱ <strong>Clear topic summaries</strong></div>
+            <div>♧ <strong>Printed and delivered</strong></div>
+        </section>
+
+
+        <!-- SUBJECTS -->
+        <section class="section subjects-section" id="subjects">
+
+            <div class="section-heading">
+                <p class="eyebrow">EXPLORE THE VAULT</p>
+                <h2>Find your subject.</h2>
+                <p>High-quality revision resources for your Leaving Cert.</p>
+            </div>
+
+            <div class="subject-grid">
+
+                <button class="subject-card geography"
+                    onclick="document.getElementById('geography-packages').scrollIntoView({behavior: 'smooth'})">
+                    <span class="subject-icon">◎</span>
+                    <h3>Geography</h3>
+                    <p>Physical, human and regional geography.</p>
+                    <span class="subject-status">AVAILABLE FIRST →</span>
+                </button>
+
+                <button class="subject-card business"
+                    onclick="filterProducts('Business')">
+                    <span class="subject-icon">▥</span>
+                    <h3>Business</h3>
+                    <p>Structured notes for core business topics.</p>
+                    <span class="subject-status">AVAILABLE →</span>
+                </button>
+
+                <button class="subject-card accounting"
+                    onclick="filterProducts('Accounting')">
+                    <span class="subject-icon">▦</span>
+                    <h3>Accounting</h3>
+                    <p>Clear notes and structured explanations.</p>
+                    <span class="subject-status">AVAILABLE →</span>
+                </button>
+
+            </div>
+        </section>
+
+        <!-- GEOGRAPHY PACKAGES -->
+        <section class="section geography-section" id="geography-packages">
+            <div class="section-heading geography-heading">
+                <p class="eyebrow">GREEN COLLECTION</p>
+                <h2>Geography packages.</h2>
+                <p>Revision resources for Leaving Cert Geography. The Physical Geography collection is ready, while other proposed products remain in development.</p>
+            </div>
+
+            <div class="physical-geography-overview">
+                <div class="overview-heading">
+                    <div>
+                        <p class="eyebrow">PHYSICAL GEOGRAPHY · READY</p>
+                        <h3>Everything you need to prepare strategically.</h3>
+                    </div>
+                    <a class="range-preview-link" href="products/physical-geography.html">
+                        Explore the full product information →
+                    </a>
+                </div>
+
+                <div class="overview-grid">
+                    <article>
+                        <span>01</span>
+                        <h4>Complete Geography collection</h4>
+                        <p>Complete Physical, Regional, Human and Geoecology coverage, including every possible exam question.</p>
+                    </article>
+                    <article>
+                        <span>02</span>
+                        <h4>Marking-scheme structure</h4>
+                        <p>Every Geography essay contains 32 marks of content, ensuring maximum marks even if a marker rejects one point. Answers are organised around the key points, examples, terminology and conclusions expected in 30-mark answers.</p>
+                    </article>
+                    <article>
+                        <span>03</span>
+                        <h4>Mathematical essay prediction</h4>
+                        <p>A transparent, historical-pattern-based model helps prioritise revision without claiming guaranteed exam questions.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="catalogue-heading">
+                <div>
+                    <p class="eyebrow">INDIVIDUAL TOPIC PACKS</p>
+                    <h3>Choose a single topic.</h3>
+                </div>
+                <p>Each pack is a complete, standalone revision resource.</p>
+            </div>
+            <div class="product-grid geography-grid" id="geographyIndividuals"></div>
+
+            <div class="catalogue-heading bundle-heading">
+                <div>
+                    <p class="eyebrow">COMBINATION PACKAGES</p>
+                    <h3>Buy the topics you need.</h3>
+                </div>
+                <p>Bundles keep your order simple and offer better overall value.</p>
+            </div>
+            <div class="product-grid geography-grid" id="geographyBundles"></div>
+        </section>
+
+
+        <!-- SHOP -->
+        <section class="section shop-section" id="shop">
+
+            <div class="shop-heading">
+                <div>
+                    <p class="eyebrow">OTHER SUBJECTS</p>
+                    <h2>More notes.</h2>
+                    <p>Explore the latest Business and Accounting resources.</p>
+                </div>
+
+                <button class="text-button" onclick="filterProducts('All')">
+                    View all notes →
+                </button>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter active" onclick="filterProducts('All')">All</button>
+                <button class="filter" onclick="filterProducts('Business')">Business</button>
+                <button class="filter" onclick="filterProducts('Accounting')">Accounting</button>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+
+                <!-- PRODUCTS GENERATED BY JAVASCRIPT -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about-section" id="about">
+
+            <div class="about-inner">
+                <p class="eyebrow">WHY NOTES VAULT?</p>
+
+                <h2>Less time making notes.<br>More time learning.</h2>
+
+                <p>
+                    We believe revision should be straightforward.
+                    Our goal is to create clear, organised and
+                    exam-focused resources that help Leaving Cert
+                    students prepare with confidence.
+                </p>
+
+                <p class="about-achievement">
+                    Created by a student who achieved <strong>625 points</strong>
+                    in the Leaving Certificate, including H1s in
+                    <strong>Geography (100%)</strong>,
+                    <strong>Business (99%)</strong> and
+                    <strong>Accounting (100%)</strong>.
+                </p>
+
+                <a href="#shop" class="primary-button">
+                    Explore our collection →
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <a href="#" class="logo footer-logo">
+                LC NOTES <span>VAULT.</span>
+            </a>
+
+            <p>Premium Leaving Cert revision resources.</p>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#shop">Shop</a>
+                <a href="#about">About</a>
+            </div>
+
+            <p class="copyright">
+                © 2026 LC Notes Vault. All rights reserved.
+            </p>
+        </footer>
+
+    </main>
+
+
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+    <aside class="cart-drawer" id="cartDrawer">
+
+        <div class="cart-header">
+            <h2>Your basket</h2>
+            <button onclick="closeCart()" class="close-button">×</button>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Your basket is currently empty.</p>
+        </div>
+
+        <div class="cart-bottom">
+            <div class="cart-total">
+                <strong>Total</strong>
+                <strong id="cartTotal">€0.00</strong>
+            </div>
+
+            <button class="checkout-button" onclick="checkout()">
+                Continue to checkout →
+            </button>
+
+            <p>Checkout will be connected before launch.</p>
+        </div>
+
+    </aside>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
