@@ -4,29 +4,30 @@ const {
     verifyWebhookEvent
 } = require("../lib/stripe");
 
-async function grantAccess(session, eventId) {
+async function recordPaidOrder(session, eventId) {
     if (session.payment_status !== "paid") {
         return;
     }
 
     const currentSession = await retrieveCheckoutSession(session.id);
     if (
-        currentSession.metadata?.access_granted === "true" &&
-        currentSession.metadata?.access_granted_event_id === eventId
+        currentSession.metadata?.order_status === "paid" &&
+        currentSession.metadata?.order_event_id === eventId
     ) {
         return;
     }
 
-    const grantedAt =
-        currentSession.metadata?.access_granted_at ||
+    const recordedAt =
+        currentSession.metadata?.order_recorded_at ||
         new Date().toISOString();
 
     await updateCheckoutSession(session.id, {
         metadata: {
             ...(currentSession.metadata || {}),
-            access_granted: "true",
-            access_granted_at: grantedAt,
-            access_granted_event_id: eventId
+            order_status: "paid",
+            order_recorded_at: recordedAt,
+            order_event_id: eventId,
+            fulfillment_type: "physical"
         }
     }, `webhook_${eventId}`);
 }
@@ -52,7 +53,7 @@ module.exports = {
                 event.type === "checkout.session.completed" ||
                 event.type === "checkout.session.async_payment_succeeded"
             ) {
-                await grantAccess(event.data.object, event.id);
+                await recordPaidOrder(event.data.object, event.id);
             }
 
             return Response.json({ received: true }, { status: 200 });

@@ -58,14 +58,7 @@ module.exports = {
                 productIds.push(productId);
                 lineItems.push({
                     quantity,
-                    price_data: {
-                        currency: product.currency,
-                        unit_amount: product.unitAmount,
-                        product_data: {
-                            name: product.name,
-                            description: product.description
-                        }
-                    }
+                    price: product.priceId
                 });
             }
 
@@ -75,6 +68,9 @@ module.exports = {
                 line_items: lineItems,
                 customer_creation: "always",
                 billing_address_collection: "required",
+                shipping_address_collection: {
+                    allowed_countries: ["IE"]
+                },
                 allow_promotion_codes: false,
                 locale: "en",
                 invoice_creation: {
@@ -90,7 +86,8 @@ module.exports = {
                 metadata: {
                     source: "lc-notes-vault",
                     product_ids: JSON.stringify(productIds),
-                    access_granted: "false"
+                    order_status: "pending",
+                    fulfillment_type: "physical"
                 },
                 success_url: `${siteUrl}/success.html?session_id={CHECKOUT_SESSION_ID}`,
                 cancel_url: `${siteUrl}/cancel.html`

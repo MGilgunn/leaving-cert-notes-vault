@@ -388,16 +388,13 @@ async function checkout() {
     }
 
     const supportedIds = new Set([
-        "geo-physical",
-        "geo-human",
-        "geo-regional",
-        "geo-geoecology"
+        "geo-physical"
     ]);
     const supportedItems = cart.filter((item) => supportedIds.has(item.id));
     const unsupportedItems = cart.filter((item) => !supportedIds.has(item.id));
 
     if (!supportedItems.length) {
-        alert("Only the four individual Geography packages are configured for checkout.");
+        alert("Only the Physical Geography printed booklet is configured for checkout.");
         return;
     }
 

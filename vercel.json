@@ -1,14 +1,3 @@
 {
-  "version": 2,
-  "functions": {
-    "api/essay.js": {
-      "includeFiles": "protected/essays/**"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/protected/(.*)",
-      "destination": "/api/essay?file=$1"
-    }
-  ]
+  "version": 2
 }
