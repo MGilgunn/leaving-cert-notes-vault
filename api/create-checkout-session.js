@@ -97,7 +97,8 @@ module.exports = {
         } catch (error) {
             console.error("Checkout session creation failed.", error);
             return jsonResponse(500, {
-                error: "Checkout could not be started. Please try again."
+                error: "Checkout could not be started. Please try again.",
+                detail: error.message
             });
         }
     }
