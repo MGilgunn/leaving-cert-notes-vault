@@ -75,7 +75,6 @@ module.exports = {
                 line_items: lineItems,
                 customer_creation: "always",
                 billing_address_collection: "required",
-                payment_method_types: ["card"],
                 allow_promotion_codes: false,
                 locale: "en",
                 invoice_creation: {
