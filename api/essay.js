@@ -3,48 +3,62 @@ const path = require("path");
 const { verifyAccessToken } = require("../lib/stripe");
 const { getProductByAccessFile } = require("../lib/catalog");
 
-module.exports = async function deliverEssay(req, res) {
-    if (req.method !== "GET") {
-        res.setHeader("Allow", "GET");
-        return res.status(405).json({ error: "Method not allowed." });
-    }
+function jsonResponse(status, payload) {
+    return Response.json(payload, { status });
+}
 
-    const authorization = req.headers.authorization || "";
-    const bearerToken = authorization.startsWith("Bearer ")
-        ? authorization.slice(7)
-        : "";
-    const token = bearerToken || req.query?.token;
-    const fileName = req.query?.file;
+module.exports = {
+    async fetch(request) {
+        if (request.method !== "GET") {
+            return jsonResponse(405, { error: "Method not allowed." });
+        }
 
-    let payload;
-    try {
-        payload = verifyAccessToken(token);
-    } catch {
-        return res.status(401).json({ error: "Access token is invalid or expired." });
-    }
+        const url = new URL(request.url);
+        const authorization = request.headers.get("authorization") || "";
+        const bearerToken = authorization.startsWith("Bearer ")
+            ? authorization.slice(7)
+            : "";
+        const token = bearerToken || url.searchParams.get("token");
+        const fileName = url.searchParams.get("file");
 
-    const product = getProductByAccessFile(fileName);
-    if (!product || !payload.productIds.includes(product.id)) {
-        return res.status(403).json({ error: "This essay is not included in the purchase." });
-    }
+        let payload;
+        try {
+            payload = verifyAccessToken(token);
+        } catch {
+            return jsonResponse(401, {
+                error: "Access token is invalid or expired."
+            });
+        }
 
-    const protectedRoot = path.join(process.cwd(), "protected", "essays");
-    const filePath = path.join(protectedRoot, fileName);
-    if (!filePath.startsWith(protectedRoot + path.sep)) {
-        return res.status(403).json({ error: "Invalid essay path." });
-    }
+        const product = getProductByAccessFile(fileName);
+        if (!product || !payload.productIds.includes(product.id)) {
+            return jsonResponse(403, {
+                error: "This essay is not included in the purchase."
+            });
+        }
 
-    try {
-        const html = fs.readFileSync(filePath, "utf8");
-        res.setHeader("Cache-Control", "private, no-store");
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
-        res.setHeader(
-            "Content-Security-Policy",
-            "default-src 'none'; style-src 'unsafe-inline'; img-src data:"
-        );
-        return res.status(200).send(html);
-    } catch (error) {
-        console.error("Protected essay file read failed.", error);
-        return res.status(500).json({ error: "The purchased essay could not be loaded." });
+        const protectedRoot = path.join(process.cwd(), "protected", "essays");
+        const filePath = path.join(protectedRoot, fileName);
+        if (!filePath.startsWith(protectedRoot + path.sep)) {
+            return jsonResponse(403, { error: "Invalid essay path." });
+        }
+
+        try {
+            const html = fs.readFileSync(filePath, "utf8");
+            return new Response(html, {
+                status: 200,
+                headers: {
+                    "Cache-Control": "private, no-store",
+                    "Content-Type": "text/html; charset=utf-8",
+                    "Content-Security-Policy":
+                        "default-src 'none'; style-src 'unsafe-inline'; img-src data:"
+                }
+            });
+        } catch (error) {
+            console.error("Protected essay file read failed.", error);
+            return jsonResponse(500, {
+                error: "The purchased essay could not be loaded."
+            });
+        }
     }
 };
