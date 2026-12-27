@@ -3,6 +3,10 @@ const {
     updateCheckoutSession,
     verifyWebhookEvent
 } = require("../lib/stripe");
+const {
+    sendOwnerNotification,
+    sendCustomerNotification
+} = require("../lib/email");
 
 async function recordPaidOrder(session, eventId) {
     if (session.payment_status !== "paid") {
@@ -10,10 +14,16 @@ async function recordPaidOrder(session, eventId) {
     }
 
     const currentSession = await retrieveCheckoutSession(session.id);
-    if (
+    const orderAlreadyRecorded =
         currentSession.metadata?.order_status === "paid" &&
-        currentSession.metadata?.order_event_id === eventId
-    ) {
+        currentSession.metadata?.order_event_id === eventId;
+    const ownerEmailSent =
+        currentSession.metadata?.owner_email_status === "sent";
+    const customerEmailHandled =
+        currentSession.metadata?.customer_email_status === "sent" ||
+        currentSession.metadata?.customer_email_status === "missing_customer_email";
+
+    if (orderAlreadyRecorded && ownerEmailSent && customerEmailHandled) {
         return;
     }
 
@@ -30,6 +40,51 @@ async function recordPaidOrder(session, eventId) {
             fulfillment_type: "physical"
         }
     }, `webhook_${eventId}`);
+
+    let latestSession = await retrieveCheckoutSession(session.id);
+
+    if (latestSession.metadata?.owner_email_status !== "sent") {
+        await sendOwnerNotification(latestSession, eventId);
+        const notificationTime = new Date().toISOString();
+        latestSession = await retrieveCheckoutSession(session.id);
+
+        await updateCheckoutSession(session.id, {
+            metadata: {
+                ...(latestSession.metadata || {}),
+                owner_email_status: "sent",
+                owner_email_sent_at: notificationTime
+            }
+        }, `webhook_${eventId}_owner_email`);
+    }
+
+    latestSession = await retrieveCheckoutSession(session.id);
+    const customerEmail = latestSession.customer_details?.email;
+    if (
+        customerEmail &&
+        latestSession.metadata?.customer_email_status !== "sent"
+    ) {
+        await sendCustomerNotification(latestSession, eventId);
+        const notificationTime = new Date().toISOString();
+        latestSession = await retrieveCheckoutSession(session.id);
+
+        await updateCheckoutSession(session.id, {
+            metadata: {
+                ...(latestSession.metadata || {}),
+                customer_email_status: "sent",
+                customer_email_sent_at: notificationTime
+            }
+        }, `webhook_${eventId}_customer_email`);
+    } else if (
+        !customerEmail &&
+        latestSession.metadata?.customer_email_status !== "missing_customer_email"
+    ) {
+        await updateCheckoutSession(session.id, {
+            metadata: {
+                ...(latestSession.metadata || {}),
+                customer_email_status: "missing_customer_email"
+            }
+        }, `webhook_${eventId}_customer_missing`);
+    }
 }
 
 module.exports = {

@@ -31,7 +31,7 @@ async function requestOrderStatus(attempt = 0) {
         }
 
         statusElement.textContent =
-            "Payment verified. A Stripe receipt will be sent to your email.";
+            "Payment verified. Your order confirmation email will be sent to your email.";
         summaryElement.innerHTML = `
             <strong>${result.product}</strong>
             <span>Quantity: ${result.quantity}</span>
