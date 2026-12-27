@@ -1,8 +1,4 @@
-const {
-    createCheckoutSession,
-    getSiteUrl,
-    getStripeAccount
-} = require("../lib/stripe");
+const { createCheckoutSession, getSiteUrl } = require("../lib/stripe");
 const { getProductById } = require("../lib/catalog");
 
 function jsonResponse(status, payload, headers = {}) {
@@ -100,16 +96,8 @@ module.exports = {
             return jsonResponse(200, { url: session.url });
         } catch (error) {
             console.error("Checkout session creation failed.", error);
-            let accountId = null;
-            try {
-                accountId = (await getStripeAccount()).id;
-            } catch {
-                accountId = null;
-            }
             return jsonResponse(500, {
-                error: "Checkout could not be started. Please try again.",
-                detail: error.message,
-                stripeAccountId: accountId
+                error: "Checkout could not be started. Please try again."
             });
         }
     }
