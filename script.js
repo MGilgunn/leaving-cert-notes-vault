@@ -19,6 +19,8 @@ const products = [
         price: 25,
         image: "images/geography-preview.svg",
         description: "Complete revision notes for the Human Geography topic.",
+        status: "COMING SOON",
+        comingSoon: true,
         topics: ["Population", "Settlement", "Urban change", "Migration"]
     },
     {
@@ -29,6 +31,8 @@ const products = [
         price: 25,
         image: "images/geography-preview.svg",
         description: "Complete revision notes for Regional Geography.",
+        status: "COMING SOON",
+        comingSoon: true,
         topics: ["European regions", "Irish regions", "Regional development", "Case studies"]
     },
     {
@@ -39,6 +43,8 @@ const products = [
         price: 15,
         image: "images/geography-preview.svg",
         description: "A focused, lower-cost Geoecology revision pack.",
+        status: "COMING SOON",
+        comingSoon: true,
         topics: ["Soils", "Biomes", "Human impact", "Exam examples"]
     },
     {
@@ -47,7 +53,8 @@ const products = [
         type: "bundle",
         title: "Physical + Human Geography",
         price: null,
-        status: "PRICING PENDING",
+        status: "COMING SOON",
+        comingSoon: true,
         pricingPending: true,
         image: "images/geography-preview.svg",
         description: "A two-pack combination for Physical and Human Geography.",
@@ -59,7 +66,8 @@ const products = [
         type: "bundle",
         title: "Physical + Regional Geography",
         price: null,
-        status: "PRICING PENDING",
+        status: "COMING SOON",
+        comingSoon: true,
         pricingPending: true,
         image: "images/geography-preview.svg",
         description: "A two-pack combination for Physical and Regional Geography.",
@@ -71,7 +79,8 @@ const products = [
         type: "bundle",
         title: "Human + Regional Geography",
         price: null,
-        status: "PRICING PENDING",
+        status: "COMING SOON",
+        comingSoon: true,
         pricingPending: true,
         image: "images/geography-preview.svg",
         description: "A two-pack combination for Human and Regional Geography.",
@@ -83,7 +92,8 @@ const products = [
         type: "bundle",
         title: "Geography Essay and Ecology Pack",
         price: null,
-        status: "PRICING PENDING",
+        status: "COMING SOON",
+        comingSoon: true,
         pricingPending: true,
         image: "images/geography-preview.svg",
         description: "Distinct essay preparation resources alongside complete Geoecology notes.",
@@ -95,7 +105,8 @@ const products = [
         type: "bundle",
         title: "Complete Geography Collection",
         price: null,
-        status: "PRICING PENDING",
+        status: "COMING SOON",
+        comingSoon: true,
         pricingPending: true,
         featured: true,
         image: "images/geography-preview.svg",
@@ -106,31 +117,39 @@ const products = [
         id: "business-core",
         subject: "Business",
         title: "Business Core Topics Pack",
-        price: 16.99,
-        image: "images/business-preview.svg"
+        price: null,
+        image: "images/business-preview.svg",
+        status: "COMING SOON",
+        comingSoon: true
     },
     {
         id: "business-exam",
         subject: "Business",
         title: "Business Exam Technique Pack",
-        price: 16,
+        price: null,
         image: "images/business-preview.svg",
         description: "Exam technique guidance with the complete All Abbreviations page.",
-        topics: ["All Abbreviations page"]
+        topics: ["All Abbreviations page"],
+        status: "COMING SOON",
+        comingSoon: true
     },
     {
         id: "accounting-core",
         subject: "Accounting",
         title: "Accounting Fundamentals Pack",
-        price: 16.99,
-        image: "images/accounting-preview.svg"
+        price: null,
+        image: "images/accounting-preview.svg",
+        status: "COMING SOON",
+        comingSoon: true
     },
     {
         id: "accounting-practice",
         subject: "Accounting",
         title: "Accounting Practice & Solutions",
-        price: 18.99,
-        image: "images/accounting-preview.svg"
+        price: null,
+        image: "images/accounting-preview.svg",
+        status: "COMING SOON",
+        comingSoon: true
     }
 ];
 
@@ -142,7 +161,7 @@ try {
         ? savedCart.filter((item) =>
             item &&
             products.some((product) =>
-                product.id === item.id && Number.isFinite(product.price)
+                product.id === item.id && Number.isFinite(product.price) && !product.comingSoon
             ) &&
             Number.isInteger(item.quantity) &&
             item.quantity > 0
@@ -183,7 +202,7 @@ function renderProducts(subject = "All") {
         <article class="product-card">
             <div class="product-preview">
                 <img src="${product.image}" alt="Blurred preview of ${product.title}">
-                <span class="preview-label">PREVIEW</span>
+                <span class="preview-label">${product.status || "PREVIEW"}</span>
             </div>
             <div class="product-info">
                 <span class="product-subject">${product.subject}</span>
@@ -191,10 +210,9 @@ function renderProducts(subject = "All") {
                 ${product.description ? `<p class="product-description">${product.description}</p>` : ""}
                 ${product.topics ? `<ul class="topic-list">${product.topics.map((topic) => `<li>${topic}</li>`).join("")}</ul>` : ""}
                 <div class="product-meta">
-                    <span class="price">${formatCurrency(product.price)}</span>
-                    <button class="add-button" type="button" data-add="${product.id}">
-                        Add to basket
-                    </button>
+                    ${product.comingSoon
+                        ? `<span class="price">Coming soon</span><button class="add-button" type="button" disabled>Coming soon</button>`
+                        : `<span class="price">${formatCurrency(product.price)}</span><button class="add-button" type="button" data-add="${product.id}">Add to basket</button>`}
                 </div>
             </div>
         </article>
@@ -232,12 +250,12 @@ function createGeographyCard(product) {
     const status = product.status || "IN DEVELOPMENT";
     const priceLabel = Number.isFinite(product.price)
         ? formatCurrency(product.price)
-        : "Pricing pending";
-    const addButton = Number.isFinite(product.price)
+        : "Coming soon";
+    const addButton = Number.isFinite(product.price) && !product.comingSoon
         ? `<button class="add-button" type="button" data-geography-add="${product.id}">
                Add to basket
            </button>`
-        : `<button class="add-button" type="button" disabled>Pricing pending</button>`;
+        : `<button class="add-button" type="button" disabled>Coming soon</button>`;
 
     return `
         <article class="product-card geography-card ${product.featured ? "featured-card" : ""}">
@@ -277,9 +295,17 @@ function saveCart() {
 }
 
 function addToCart(productId) {
-    const existingItem = cart.find((item) => item.id === productId);
+    const product = products.find((entry) => entry.id === productId);
+    if (!product || product.comingSoon || !Number.isFinite(product.price)) {
+        return;
+    }
 
+    const existingItem = cart.find((item) => item.id === productId);
     if (existingItem) {
+        if (existingItem.quantity >= 10) {
+            alert("You can order a maximum of 10 copies at a time.");
+            return;
+        }
         existingItem.quantity += 1;
     } else {
         cart.push({ id: productId, quantity: 1 });
@@ -294,6 +320,10 @@ function changeQuantity(productId, amount) {
     const item = cart.find((entry) => entry.id === productId);
     if (!item) return;
 
+    if (amount > 0 && item.quantity >= 10) {
+        alert("You can order a maximum of 10 copies at a time.");
+        return;
+    }
     item.quantity += amount;
     if (item.quantity <= 0) {
         cart = cart.filter((entry) => entry.id !== productId);
@@ -387,23 +417,9 @@ async function checkout() {
         return;
     }
 
-    const supportedIds = new Set([
-        "geo-physical"
-    ]);
-    const supportedItems = cart.filter((item) => supportedIds.has(item.id));
-    const unsupportedItems = cart.filter((item) => !supportedIds.has(item.id));
-
-    if (!supportedItems.length) {
-        alert("Only the Physical Geography printed booklet is configured for checkout.");
-        return;
-    }
-
-    if (
-        unsupportedItems.length &&
-        !window.confirm(
-            "Your basket contains products that are not configured for Stripe checkout. Continue with the supported Geography items only?"
-        )
-    ) {
+    const supportedItems = cart.filter((item) => item.id === "geo-physical");
+    if (!supportedItems.length || supportedItems.length !== cart.length) {
+        alert("Only the Physical Geography printed booklet is available to order at the moment. Please refresh your basket.");
         return;
     }
 
@@ -440,7 +456,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const requestedAdd = new URLSearchParams(window.location.search).get("add");
-if (requestedAdd && products.some((product) => product.id === requestedAdd)) {
+if (requestedAdd && products.some((product) => product.id === requestedAdd && !product.comingSoon && Number.isFinite(product.price))) {
     addToCart(requestedAdd);
     window.history.replaceState({}, "", `${window.location.pathname}${window.location.hash}`);
 }
