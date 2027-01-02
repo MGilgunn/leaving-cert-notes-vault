@@ -31,9 +31,10 @@ const products = [
         price: 25,
         image: "images/geography-preview.svg",
         description: "Complete revision notes for Regional Geography.",
-        status: "COMING SOON",
+        status: "READY",
         comingSoon: true,
-        topics: ["European regions", "Irish regions", "Regional development", "Case studies"]
+        topics: ["Irish regions", "European regions", "Continental and subcontinental regions", "Regional development"],
+        detailUrl: "products/regional-geography.html"
     },
     {
         id: "geo-geoecology",
@@ -258,7 +259,7 @@ function createGeographyCard(product) {
         : `<button class="add-button" type="button" disabled>Coming soon</button>`;
     const infoButton = product.detailUrl
         ? `<button class="preview-link" type="button" data-product-info="${product.detailUrl}">
-               View Physical Geography product information →
+               View ${product.title} product information →
            </button>`
         : "";
     const previewImage = product.id === "geo-physical"
@@ -277,6 +278,24 @@ function createGeographyCard(product) {
                    <div><span>06</span><p>Weathering and karst landscapes</p></div>
                    <div><span>07</span><p>Geothermal energy in Iceland</p></div>
                    <div><span>08</span><p>Coastal erosion and deposition</p></div>
+               </div>
+           </div>`
+        : product.id === "geo-regional"
+        ? `<div class="revision-sheet-preview" aria-label="Preview of Regional Geography revision booklet topics">
+               <div class="revision-sheet-header">
+                   <span>LC NOTES VAULT</span>
+                   <strong>REGIONAL GEOGRAPHY</strong>
+                   <small>Revision sheet preview</small>
+               </div>
+               <div class="revision-sheet-list">
+                   <div><span>01</span><p>Regional characteristics and boundaries</p></div>
+                   <div><span>02</span><p>Irish region: physical and human profile</p></div>
+                   <div><span>03</span><p>Irish regional disparities</p></div>
+                   <div><span>04</span><p>European region: economic development</p></div>
+                   <div><span>05</span><p>Population and settlement patterns</p></div>
+                   <div><span>06</span><p>Industry, transport and infrastructure</p></div>
+                   <div><span>07</span><p>Continental or subcontinental region</p></div>
+                   <div><span>08</span><p>Planning and regional development policy</p></div>
                </div>
            </div>`
         : `<img src="${product.image}" alt="Preview of ${product.title}">`;

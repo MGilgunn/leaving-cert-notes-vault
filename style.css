@@ -663,6 +663,54 @@ button {
     cursor: pointer;
 }
 
+.regional-information {
+    padding-bottom: clamp(60px, 8vw, 110px);
+}
+
+.regional-essay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.regional-essay-grid article {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid rgba(11, 31, 51, .13);
+    background: var(--cream);
+}
+
+.regional-essay-grid article > span {
+    color: var(--gold);
+    font-size: .68rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+.regional-essay-grid h3 {
+    margin: 10px 0 14px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+}
+
+.regional-essay-grid ol {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.regional-essay-grid li {
+    margin-bottom: 9px;
+    color: var(--ink);
+    font-size: .84rem;
+    line-height: 1.5;
+}
+
+.regional-essay-grid li::marker {
+    color: var(--gold);
+    font-weight: 900;
+}
+
 .product-info-dialog {
     width: min(1120px, calc(100% - 40px));
     max-height: calc(100vh - 40px);
@@ -1711,6 +1759,10 @@ footer p {
 }
 
 @media (max-width: 680px) {
+    .regional-essay-grid {
+        grid-template-columns: 1fr;
+    }
+
     .exam-year-grid {
         grid-template-columns: repeat(3, 1fr);
     }
