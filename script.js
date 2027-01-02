@@ -288,14 +288,14 @@ function createGeographyCard(product) {
                    <small>Revision sheet preview</small>
                </div>
                <div class="revision-sheet-list">
-                   <div><span>01</span><p>Regional characteristics and boundaries</p></div>
-                   <div><span>02</span><p>Irish region: physical and human profile</p></div>
-                   <div><span>03</span><p>Irish regional disparities</p></div>
-                   <div><span>04</span><p>European region: economic development</p></div>
-                   <div><span>05</span><p>Population and settlement patterns</p></div>
-                   <div><span>06</span><p>Industry, transport and infrastructure</p></div>
-                   <div><span>07</span><p>Continental or subcontinental region</p></div>
-                   <div><span>08</span><p>Planning and regional development policy</p></div>
+                   <div><span>01</span><p>Physical and human characteristics of an Irish region</p></div>
+                   <div><span>02</span><p>Population, settlement and urban development</p></div>
+                   <div><span>03</span><p>Economic activity and Irish regional disparities</p></div>
+                   <div><span>04</span><p>European region: population and economic change</p></div>
+                   <div><span>05</span><p>EU regional development and core–periphery contrasts</p></div>
+                   <div><span>06</span><p>Population and industry in a continental region</p></div>
+                   <div><span>07</span><p>Transport and urban development in a wider world region</p></div>
+                   <div><span>08</span><p>Comparative regional development</p></div>
                </div>
            </div>`
         : `<img src="${product.image}" alt="Preview of ${product.title}">`;

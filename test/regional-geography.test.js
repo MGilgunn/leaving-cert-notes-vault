@@ -15,13 +15,20 @@ test("Regional Geography card is Ready with an €25 price and information link"
 test("Regional Geography modal contains organised essay titles", () => {
     const html = fs.readFileSync("products/regional-geography.html", "utf8");
 
-    assert.match(html, /Regional Geography Framework/);
-    assert.match(html, /An Irish Region/);
-    assert.match(html, /A European Region/);
-    assert.match(html, /A Continental or Subcontinental Region/);
-    assert.match(html, /Regional Change and Development/);
-    assert.match(html, /<ol start="32">/);
+    assert.match(html, /12 selected Regional Geography essays/);
+    assert.match(html, /Irish Regional Case Studies/);
+    assert.match(html, /European Regions/);
+    assert.match(html, /Continental and Wider World Regions/);
+    assert.match(html, /<ol start="9">/);
     assert.match(html, /<h1>Leaving Cert Regional Geography<\/h1>/);
+});
+
+test("Regional prediction does not publish invented examination records", () => {
+    const html = fs.readFileSync("products/regional-geography.html", "utf8");
+
+    assert.match(html, /2009–2026 EXAMINATION ANALYSIS/);
+    assert.match(html, /Prediction model not published/);
+    assert.match(html, /complete 2009–2026 SEC Regional Geography/);
 });
 
 test("Regional product uses the shared in-page modal behavior", () => {

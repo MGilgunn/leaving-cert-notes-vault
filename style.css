@@ -711,6 +711,74 @@ button {
     font-weight: 900;
 }
 
+.regional-analysis {
+    margin-top: 42px;
+    padding: clamp(24px, 4vw, 38px);
+    border: 1px solid rgba(11, 31, 51, .13);
+    background: var(--cream);
+}
+
+.regional-analysis h3 {
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+.regional-analysis > p {
+    max-width: 760px;
+    color: var(--muted);
+}
+
+.regional-source-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 20px 0;
+    padding: 16px;
+    border-left: 4px solid var(--gold);
+    background: var(--white);
+}
+
+.regional-source-status a {
+    color: var(--navy);
+    font-weight: 800;
+}
+
+.regional-analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 7px;
+}
+
+.regional-analysis-grid span {
+    min-height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(11, 31, 51, .11);
+    background: var(--white);
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 800;
+}
+
+.regional-prediction-placeholder {
+    margin-top: 20px;
+    padding: 18px;
+    border-left: 3px solid var(--sage);
+    background: var(--navy);
+}
+
+.regional-prediction-placeholder strong {
+    color: var(--gold);
+}
+
+.regional-prediction-placeholder p {
+    margin: 8px 0 0;
+    color: rgba(255, 255, 255, .72);
+    line-height: 1.55;
+}
+
 .product-info-dialog {
     width: min(1120px, calc(100% - 40px));
     max-height: calc(100vh - 40px);
@@ -1761,6 +1829,9 @@ footer p {
 @media (max-width: 680px) {
     .regional-essay-grid {
         grid-template-columns: 1fr;
+    }
+    .regional-analysis-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .exam-year-grid {
