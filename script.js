@@ -46,7 +46,8 @@ const products = [
         description: "A focused, lower-cost Geoecology revision pack.",
         status: "COMING SOON",
         comingSoon: true,
-        topics: ["Soils", "Biomes", "Human impact", "Exam examples"]
+        topics: ["Tropical rainforest biome", "Human impact on the tropical rainforest"],
+        detailUrl: "products/geoecology.html"
     },
     {
         id: "geo-package-physical-human",
@@ -296,6 +297,18 @@ function createGeographyCard(product) {
                    <div><span>06</span><p>Population and industry in a continental region</p></div>
                    <div><span>07</span><p>Transport and urban development in a wider world region</p></div>
                    <div><span>08</span><p>Comparative regional development</p></div>
+               </div>
+           </div>`
+        : product.id === "geo-geoecology"
+        ? `<div class="revision-sheet-preview" aria-label="Preview of Geoecology revision booklet topics">
+               <div class="revision-sheet-header">
+                   <span>LC NOTES VAULT</span>
+                   <strong>GEOECOLOGY</strong>
+                   <small>Revision sheet preview</small>
+               </div>
+               <div class="revision-sheet-list">
+                   <div><span>01</span><p>The Tropical Rainforest Biome</p></div>
+                   <div><span>02</span><p>Human Impact on the Tropical Rainforest</p></div>
                </div>
            </div>`
         : `<img src="${product.image}" alt="Preview of ${product.title}">`;

@@ -48,3 +48,25 @@ test("Regional Geography layout includes desktop and mobile styles", () => {
     assert.match(css, /@media \(max-width: 680px\)/);
     assert.match(css, /\.regional-essay-grid\s*\{\s*grid-template-columns:\s*1fr;/);
 });
+
+test("Geoecology has exactly two titled essays and remains Coming Soon", () => {
+    const script = fs.readFileSync("script.js", "utf8");
+    const html = fs.readFileSync("products/geoecology.html", "utf8");
+
+    assert.match(script, /id:\s*"geo-geoecology"/);
+    assert.match(script, /price:\s*15/);
+    assert.match(script, /status:\s*"COMING SOON"/);
+    assert.match(script, /detailUrl:\s*"products\/geoecology\.html"/);
+    assert.match(html, /<h3>The Tropical Rainforest Biome<\/h3>/);
+    assert.match(html, /<h3>Human Impact on the Tropical Rainforest<\/h3>/);
+    assert.equal((html.match(/<article>/g) || []).length, 2);
+    assert.doesNotMatch(html, /<ol[\s>]/);
+});
+
+test("Geoecology preview uses the exact two essay titles", () => {
+    const script = fs.readFileSync("script.js", "utf8");
+
+    assert.match(script, /product\.id === "geo-geoecology"/);
+    assert.match(script, /<p>The Tropical Rainforest Biome<\/p>/);
+    assert.match(script, /<p>Human Impact on the Tropical Rainforest<\/p>/);
+});
