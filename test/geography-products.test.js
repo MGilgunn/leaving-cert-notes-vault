@@ -59,7 +59,7 @@ test("Geoecology has exactly two titled essays and remains Coming Soon", () => {
     assert.match(script, /detailUrl:\s*"products\/geoecology\.html"/);
     assert.match(html, /<h3>The Tropical Rainforest Biome<\/h3>/);
     assert.match(html, /<h3>Human Impact on the Tropical Rainforest<\/h3>/);
-    assert.equal((html.match(/<article>/g) || []).length, 2);
+    assert.equal((html.match(/<div class="regional-essay-grid">[\s\S]*?<\/div>/)[0].match(/<article>/g) || []).length, 2);
     assert.doesNotMatch(html, /<ol[\s>]/);
 });
 
@@ -69,4 +69,29 @@ test("Geoecology preview uses the exact two essay titles", () => {
     assert.match(script, /product\.id === "geo-geoecology"/);
     assert.match(script, /<p>The Tropical Rainforest Biome<\/p>/);
     assert.match(script, /<p>Human Impact on the Tropical Rainforest<\/p>/);
+});
+
+test("Geoecology modal includes detailed descriptions and sales section", () => {
+    const html = fs.readFileSync("products/geoecology.html", "utf8");
+
+    assert.match(html, /climate and climatic characteristics/);
+    assert.match(html, /soil development and nutrient cycling/);
+    assert.match(html, /vegetation structure and adaptation/);
+    assert.match(html, /commercial logging and deforestation/);
+    assert.match(html, /agricultural expansion and cattle ranching/);
+    assert.match(html, /biodiversity loss, soil degradation/);
+    assert.match(html, /Study smarter\. Focus on what matters\./);
+    assert.match(html, /Just 2 focused essays/);
+    assert.match(html, /Comprehensive coverage/);
+    assert.match(html, /Less wasted revision time/);
+    assert.match(html, /Your focused Geoecology revision starts here\./);
+});
+
+test("Geoecology modal has responsive hero and sales styles", () => {
+    const css = fs.readFileSync("style.css", "utf8");
+
+    assert.match(css, /\.geoecology-preview-hero\s*\{/);
+    assert.match(css, /\.geoecology-sales\s*\{/);
+    assert.match(css, /\.geoecology-benefits\s*\{/);
+    assert.match(css, /@media \(max-width: 680px\)/);
 });
