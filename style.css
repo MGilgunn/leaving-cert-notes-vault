@@ -746,6 +746,24 @@ button {
     color: var(--ink);
 }
 
+.geoecology-diagram-list {
+    margin: 14px 0 0;
+    padding: 14px 16px 14px 34px;
+    border-left: 3px solid var(--sage);
+    background: rgba(127, 152, 133, .08);
+}
+
+.geoecology-diagram-list li {
+    margin-bottom: 7px;
+    color: var(--ink);
+    font-size: .78rem;
+    line-height: 1.45;
+}
+
+.geoecology-diagram-list li:last-child {
+    margin-bottom: 0;
+}
+
 .regional-analysis {
     margin-top: 42px;
     padding: clamp(24px, 4vw, 38px);

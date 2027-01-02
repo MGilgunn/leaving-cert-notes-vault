@@ -77,14 +77,22 @@ test("Geoecology modal includes detailed descriptions and sales section", () => 
     assert.match(html, /climate and climatic characteristics/);
     assert.match(html, /soil development and nutrient cycling/);
     assert.match(html, /vegetation structure and adaptation/);
+    assert.match(html, /Tropical rainforest climate graphs/);
+    assert.match(html, /Soil profiles and nutrient cycling diagrams/);
+    assert.match(html, /Vegetation structure and stratification/);
+    assert.match(html, /Relationships between climate, soils and vegetation/);
     assert.match(html, /Commercial logging and deforestation/);
     assert.match(html, /Agricultural expansion and cattle ranching/);
     assert.match(html, /Mining and other human exploitation/);
     assert.match(html, /Biodiversity loss, soil degradation, environmental consequences and conservation/);
-    assert.match(html, /Study smarter\. Focus on what matters\./);
-    assert.match(html, /Just 2 focused essays/);
-    assert.match(html, /Comprehensive coverage/);
-    assert.match(html, /Less wasted revision time/);
+    assert.match(html, /Deforestation and land-use change diagrams/);
+    assert.match(html, /Human impacts on ecosystem graphs/);
+    assert.match(html, /Environmental consequence summaries/);
+    assert.match(html, /Conservation and sustainable management visual explanations/);
+    assert.match(html, /Learn visually\. Understand deeply\. Score better\./);
+    assert.match(html, /Multiple diagrams and graphs/);
+    assert.match(html, /Easier learning/);
+    assert.match(html, /Stronger exam technique/);
     assert.match(html, /Your focused Geoecology revision starts here\./);
 });
 
