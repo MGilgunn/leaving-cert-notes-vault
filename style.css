@@ -711,6 +711,41 @@ button {
     font-weight: 900;
 }
 
+.geoecology-human-impact-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.geoecology-human-impact-list li {
+    position: relative;
+    margin: 0;
+    padding: 10px 0 10px 18px;
+    border-bottom: 1px solid rgba(11, 31, 51, .09);
+    color: var(--muted);
+    font-size: .82rem;
+    line-height: 1.45;
+}
+
+.geoecology-human-impact-list li:last-child {
+    border-bottom: 0;
+}
+
+.geoecology-human-impact-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sage);
+}
+
+.geoecology-human-impact-list strong {
+    color: var(--ink);
+}
+
 .regional-analysis {
     margin-top: 42px;
     padding: clamp(24px, 4vw, 38px);
