@@ -2448,13 +2448,8 @@ footer p {
 }
 
 .exam-year-grid .year-verified {
-    color: var(--sage-dark);
-    background: rgba(127, 152, 133, .12);
-}
-
-.exam-source-note {
-    margin-top: 14px;
-    font-size: .78rem;
+    color: var(--navy);
+    background: var(--white);
 }
 
 .exam-year-grid small {
