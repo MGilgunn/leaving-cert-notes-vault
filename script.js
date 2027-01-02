@@ -261,11 +261,30 @@ function createGeographyCard(product) {
                View Physical Geography product information →
            </button>`
         : "";
+    const previewImage = product.id === "geo-physical"
+        ? `<div class="revision-sheet-preview" aria-label="Preview of Physical Geography revision booklet topics">
+               <div class="revision-sheet-header">
+                   <span>LC NOTES VAULT</span>
+                   <strong>PHYSICAL GEOGRAPHY</strong>
+                   <small>Revision sheet preview</small>
+               </div>
+               <div class="revision-sheet-list">
+                   <div><span>01</span><p>Theory of plate tectonics</p></div>
+                   <div><span>02</span><p>Plate boundaries and volcanic activity</p></div>
+                   <div><span>03</span><p>Earthquakes and volcanic prediction</p></div>
+                   <div><span>04</span><p>Folding and faulting</p></div>
+                   <div><span>05</span><p>Rocks and distinctive landscapes</p></div>
+                   <div><span>06</span><p>Weathering and karst landscapes</p></div>
+                   <div><span>07</span><p>Geothermal energy in Iceland</p></div>
+                   <div><span>08</span><p>Coastal erosion and deposition</p></div>
+               </div>
+           </div>`
+        : `<img src="${product.image}" alt="Preview of ${product.title}">`;
 
     return `
         <article class="product-card geography-card ${product.featured ? "featured-card" : ""}">
             <div class="product-preview">
-                <img src="${product.image}" alt="Blurred preview of ${product.title}">
+                ${previewImage}
                 ${featured}
                 <span class="preview-label">${status}</span>
             </div>
