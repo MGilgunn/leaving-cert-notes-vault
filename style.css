@@ -1158,6 +1158,35 @@ footer p {
 .copyright {
     grid-column: 1 / -1;
     padding-top: 24px;
+}
+
+.contact-section {
+    text-align: center;
+}
+
+.contact-details {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: min(420px, 100%);
+    padding: 22px;
+    border: 1px solid rgba(11, 31, 51, .12);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.contact-details strong {
+    color: var(--sage-dark);
+    font-size: .76rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.contact-details a {
+    color: var(--navy);
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    font-weight: 800;
+    overflow-wrap: anywhere;
     border-top: 1px solid rgba(255, 255, 255, .12);
 }
 
