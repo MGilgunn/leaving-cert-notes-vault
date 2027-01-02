@@ -23,6 +23,10 @@ module.exports = async function orderStatusHandler(req, res) {
             quantity: lineItem?.quantity || 1,
             delivery_charge_cents: Number(session.metadata?.delivery_charge_cents || 270),
             delivery_charge_quantity: Number(session.metadata?.delivery_charge_quantity || 1),
+            owner_email_status: session.metadata?.owner_email_status || "pending",
+            customer_email_status: session.metadata?.customer_email_status || "pending",
+            owner_email_error: session.metadata?.owner_email_error || "",
+            customer_email_error: session.metadata?.customer_email_error || "",
             amount_total: session.amount_total,
             currency: session.currency
         });

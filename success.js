@@ -31,7 +31,11 @@ async function requestOrderStatus(attempt = 0) {
         }
 
         statusElement.textContent =
-            "Payment verified. Your order confirmation email will be sent to your email.";
+            result.customer_email_status === "sent"
+                ? "Payment verified. Your order confirmation email has been sent."
+                : result.customer_email_status === "failed"
+                    ? "Payment verified. Your confirmation email could not be sent; please contact us if it does not arrive."
+                    : "Payment verified. Preparing your order confirmation email…";
         summaryElement.innerHTML = `
             <strong>${result.product}</strong>
             <span>Quantity: ${result.quantity}</span>

@@ -1323,6 +1323,79 @@ footer p {
     text-align: center;
 }
 
+.cart-policy-links,
+.policy-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    margin-top: 10px;
+}
+
+.cart-policy-links a,
+.policy-inline-links a {
+    color: var(--sage-dark);
+    font-size: .72rem;
+}
+
+.policy-page {
+    min-height: 100vh;
+    background: var(--white);
+}
+
+.policy-main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(60px, 8vw, 110px) clamp(20px, 6vw, 48px);
+}
+
+.policy-main h1 {
+    margin: 0 0 18px;
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    line-height: 1;
+}
+
+.policy-intro,
+.policy-effective {
+    color: var(--muted);
+}
+
+.policy-effective {
+    font-size: .86rem;
+}
+
+.policy-main section {
+    margin-top: 38px;
+}
+
+.policy-main h2 {
+    margin: 0 0 12px;
+    color: var(--navy);
+    font-size: 1.35rem;
+}
+
+.policy-main h3 {
+    margin: 18px 0 8px;
+    color: var(--navy);
+}
+
+.policy-main p,
+.policy-main li {
+    color: var(--ink);
+}
+
+.policy-main ul {
+    padding-left: 22px;
+}
+
+.policy-placeholder {
+    padding: 16px 18px;
+    border-left: 4px solid var(--gold);
+    background: var(--cream);
+}
+
 @media (max-width: 900px) {
     .hero {
         grid-template-columns: 1fr;
