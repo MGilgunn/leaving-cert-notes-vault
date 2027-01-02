@@ -9,7 +9,6 @@ const products = [
         description: "Complete revision notes for the Physical Geography topic.",
         topics: [],
         status: "READY",
-        detailUrl: "products/physical-geography.html"
     },
     {
         id: "geo-human",
@@ -244,9 +243,6 @@ function createGeographyCard(product) {
     const topics = product.topics.length
         ? `<ul class="topic-list">${product.topics.map((topic) => `<li>${topic}</li>`).join("")}</ul>`
         : "";
-    const previewLink = product.detailUrl
-        ? `<a class="preview-link" href="${product.detailUrl}">View Physical Geography essay information →</a>`
-        : "";
     const status = product.status || "IN DEVELOPMENT";
     const priceLabel = Number.isFinite(product.price)
         ? formatCurrency(product.price)
@@ -269,7 +265,6 @@ function createGeographyCard(product) {
                 <h3>${product.title}</h3>
                 <p class="product-description">${product.description}</p>
                 ${topics}
-                ${previewLink}
                 ${savings}
                 <div class="product-meta">
                     <span class="price">${priceLabel}</span>
