@@ -9,6 +9,7 @@ const products = [
         description: "Complete revision notes for the Physical Geography topic.",
         topics: [],
         status: "READY",
+        detailUrl: "products/physical-geography.html"
     },
     {
         id: "geo-human",
@@ -233,6 +234,9 @@ function renderGeographyProducts() {
     document.querySelectorAll("[data-geography-add]").forEach((button) => {
         button.addEventListener("click", () => addToCart(button.dataset.geographyAdd));
     });
+    document.querySelectorAll("[data-product-info]").forEach((button) => {
+        button.addEventListener("click", () => openProductInfo(button.dataset.productInfo));
+    });
 }
 
 function createGeographyCard(product) {
@@ -252,6 +256,11 @@ function createGeographyCard(product) {
                Add to basket
            </button>`
         : `<button class="add-button" type="button" disabled>Coming soon</button>`;
+    const infoButton = product.detailUrl
+        ? `<button class="preview-link" type="button" data-product-info="${product.detailUrl}">
+               View Physical Geography product information →
+           </button>`
+        : "";
 
     return `
         <article class="product-card geography-card ${product.featured ? "featured-card" : ""}">
@@ -265,6 +274,7 @@ function createGeographyCard(product) {
                 <h3>${product.title}</h3>
                 <p class="product-description">${product.description}</p>
                 ${topics}
+                ${infoButton}
                 ${savings}
                 <div class="product-meta">
                     <span class="price">${priceLabel}</span>
@@ -392,6 +402,26 @@ function closeCart() {
     cartDrawer.classList.remove("open");
     cartOverlay.classList.remove("visible");
     document.body.classList.remove("cart-open");
+}
+
+async function openProductInfo(productUrl) {
+    const dialog = document.getElementById("productInfoDialog");
+    const content = document.getElementById("productInfoContent");
+    content.innerHTML = "<p>Loading product information…</p>";
+    dialog.showModal();
+
+    try {
+        const response = await fetch(productUrl);
+        if (!response.ok) {
+            throw new Error("Product information could not be loaded.");
+        }
+        const html = await response.text();
+        const parsed = new DOMParser().parseFromString(html, "text/html");
+        const main = parsed.querySelector("main");
+        content.innerHTML = main ? main.innerHTML : "<p>Product information is unavailable.</p>";
+    } catch (error) {
+        content.innerHTML = `<p>${error.message}</p>`;
+    }
 }
 
 function toggleCart() {
