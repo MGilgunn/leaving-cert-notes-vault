@@ -21,6 +21,8 @@ module.exports = async function orderStatusHandler(req, res) {
             order_status: session.metadata?.order_status || "pending",
             product: lineItem?.description || lineItem?.price?.nickname || "Physical Geography booklet",
             quantity: lineItem?.quantity || 1,
+            delivery_charge_cents: Number(session.metadata?.delivery_charge_cents || 270),
+            delivery_charge_quantity: Number(session.metadata?.delivery_charge_quantity || 1),
             amount_total: session.amount_total,
             currency: session.currency
         });

@@ -5,5 +5,8 @@
   "description": "LC Notes Vault static website with secure Stripe serverless endpoints",
   "engines": {
     "node": "22.x"
+  },
+  "scripts": {
+    "test": "node --test"
   }
 }

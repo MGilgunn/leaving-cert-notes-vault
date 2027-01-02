@@ -35,6 +35,7 @@ async function requestOrderStatus(attempt = 0) {
         summaryElement.innerHTML = `
             <strong>${result.product}</strong>
             <span>Quantity: ${result.quantity}</span>
+            <span>Delivery: ${formatCurrency(result.delivery_charge_cents, result.currency)}</span>
             <span>Amount: ${formatCurrency(result.amount_total, result.currency)}</span>
             <span>Fulfilment: Printed booklet delivered by post</span>
         `;

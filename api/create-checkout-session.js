@@ -1,5 +1,6 @@
 const { createCheckoutSession, getSiteUrl } = require("../lib/stripe");
 const { getProductById } = require("../lib/catalog");
+const { buildCheckoutLineItems } = require("../lib/order-calculation");
 const { sendJson, readJsonBody } = require("../lib/http");
 
 module.exports = async function createCheckoutSessionHandler(req, res) {
@@ -25,7 +26,7 @@ module.exports = async function createCheckoutSessionHandler(req, res) {
             quantities.set(item.id, (quantities.get(item.id) || 0) + item.quantity);
         }
 
-        const lineItems = [];
+        let totalQuantity = 0;
         for (const [productId, quantity] of quantities.entries()) {
             if (quantity > 10) {
                 return sendJson(res, 400, { error: "A maximum of 10 copies can be ordered at a time." });
@@ -36,8 +37,15 @@ module.exports = async function createCheckoutSessionHandler(req, res) {
                     error: "This product is not available for checkout. Please remove it from your basket."
                 });
             }
-            lineItems.push({ quantity, price: product.priceId });
+            totalQuantity += quantity;
         }
+
+        const {
+            lineItems,
+            bookletAmountCents,
+            deliveryChargeCents,
+            orderTotalCents
+        } = buildCheckoutLineItems(quantities, getProductById);
 
         const siteUrl = getSiteUrl();
         const session = await createCheckoutSession({
@@ -62,7 +70,13 @@ module.exports = async function createCheckoutSessionHandler(req, res) {
                 source: "lc-notes-vault",
                 product_ids: JSON.stringify([...quantities.keys()]),
                 order_status: "pending",
-                fulfillment_type: "physical"
+                fulfillment_type: "physical",
+                booklet_quantity: String(totalQuantity),
+                booklet_amount_cents: String(bookletAmountCents),
+                delivery_charge_cents: String(deliveryChargeCents),
+                delivery_charge_quantity: "1",
+                order_total_cents: String(orderTotalCents),
+                delivery_country: "IE"
             },
             success_url: `${siteUrl}/success.html?session_id={CHECKOUT_SESSION_ID}`,
             cancel_url: `${siteUrl}/cancel.html`

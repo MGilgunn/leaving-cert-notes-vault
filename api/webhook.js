@@ -22,7 +22,10 @@ async function recordPaidOrder(session, eventId) {
                 order_status: "paid",
                 order_recorded_at: recordedAt,
                 order_event_id: eventId,
-                fulfillment_type: "physical"
+                fulfillment_type: "physical",
+                delivery_charge_cents: latestSession.metadata?.delivery_charge_cents || "270",
+                delivery_charge_quantity: "1",
+                delivery_country: latestSession.metadata?.delivery_country || "IE"
             }
         }, `webhook_${eventId}_record`);
         latestSession = await retrieveCheckoutSession(session.id);
